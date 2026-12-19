@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Morgenlage</title>
+    <link>https://phher.github.io/morgenlage/</link>
+    <atom:link href="https://phher.github.io/morgenlage/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>de-de</language>
+    <description>Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</description>
+    <itunes:summary>Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</itunes:summary>
+    <itunes:author>Morgenlage</itunes:author>
+    
+    <itunes:image href="https://phher.github.io/morgenlage/cover.jpg"/>
+    <image><url>https://phher.github.io/morgenlage/cover.jpg</url><title>Morgenlage</title><link>https://phher.github.io/morgenlage/</link></image>
+    <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <lastBuildDate>Sat, 19 Dec 2026 20:43:19 GMT</lastBuildDate>
+    <item>
+      <title>Morgenlage vom 19. Dezember: EZB erhöht Zinsen, EU-Haushalt vertagt, KI-Milliarden</title>
+      <description>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</description>
+      <itunes:summary>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</itunes:summary>
+      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-19.mp3" length="6086212" type="audio/mpeg"/>
+      <guid isPermaLink="false">morgenlage-2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 20:43:19 GMT</pubDate>
+      <itunes:duration>00:08:26</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>

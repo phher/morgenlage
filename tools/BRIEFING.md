@@ -1,0 +1,42 @@
+# Anleitung für den täglichen Lauf (Morgenlage)
+
+Ziel: Bis spätestens 05:00 Uhr Europe/Berlin liegt die neue Folge im Feed, damit sie um 05:34 auf Spotify ist.
+
+## 1. Recherche (Nachrichten der letzten ~24 Stunden, Stand: jetzt)
+Nutze WebSearch (mode "extended" für den Tagesüberblick) und WebFetch. Bevorzuge seriöse Quellen:
+tagesschau.de, dpa/dpa-AFX, Handelsblatt, FAZ, Börsen-Zeitung, Reuters, Bundesbank, EZB, Destatis,
+ifo, bundesregierung.de, bundestag.de, Europäische Kommission, Euronews; für KI auch Herstellerblogs,
+The Verge, heise.de. Jede Zahl muss aus einer abgerufenen Quelle mit passendem Datum stammen.
+Keine erfundenen Werte. Wenn ein Datum unklar ist, Meldung weglassen. Nichts wiederholen, was in den
+letzten zwei Folgen (scripts/) schon ausführlich vorkam, außer es gibt Neues dazu.
+
+Am Montag auch das Wochenende abdecken. Kalender beachten (Feiertage, anstehende Termine des Tages,
+z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
+
+## 2. Skript (scripts/JJJJ-MM-TT.md)
+- Deutsch, Hörer wird gesiezt, freundlich-sachlicher Moderationston, kurze Sätze, fürs Hören geschrieben.
+- Länge: 1.300 bis 1.400 Wörter (ergibt ca. 10 Minuten).
+- Zahlen ausschreiben, wo es beim Vorlesen hilft („zwei Komma sieben fünf Prozent“), Abkürzungen beim
+  ersten Mal auflösen.
+- Aufbau:
+  1. Begrüßung mit Wochentag und Datum, Themenvorschau in einem Satz (~60 Wörter)
+  2. Wirtschaft: Deutschland und weltweite Einflüsse auf Deutschland, Märkte, Energie (~500 Wörter)
+  3. Politik: Deutschland und EU (~400 Wörter)
+  4. KI-Neuheiten mit Einordnung, was es für Deutschland/Unternehmen bedeutet (~300 Wörter)
+  5. Kurzer Rückblick in zwei Sätzen, Ausblick auf Termine des Tages, Verabschiedung (~60 Wörter)
+- Überschriften mit `##` (werden nicht vorgelesen). Ganz unten nach einer Zeile `---` die Quellenliste
+  (wird nicht vorgelesen).
+- Keine wörtlichen Zitate über 15 Wörter, alles in eigenen Worten.
+
+## 3. Vertonen und veröffentlichen
+```
+python3 tools/tts.py scripts/DATUM.md /tmp/folge.mp3 --voice Aoede
+python3 tools/publish.py /tmp/folge.mp3 --date DATUM --title "Morgenlage vom TAG. MONAT: Thema 1, Thema 2, Thema 3" --summary "2 Sätze" --push
+```
+Vorher `git add scripts/DATUM.md` (publish.py --push nimmt alles mit).
+Bei HTTP 429 von Gemini: tts.py wiederholt selbst; schlägt es endgültig fehl, mit `--model
+gemini-3.8-flash-lite-tts` erneut versuchen.
+
+## 4. Prüfen
+`curl -sI https://phher.github.io/morgenlage/feed.xml` und die neue MP3-URL müssen 200 liefern
+(GitHub Pages braucht ein bis zwei Minuten nach dem Push).
