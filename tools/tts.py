@@ -91,14 +91,18 @@ def prepare(audio, mime, tmp, n):
     return f
 
 
-def intro_path():
-    """Jingle aus config.json ("intro"), relativ zum Repository; leer = kein Jingle."""
+def asset_path(key):
+    """Jingle aus config.json ("intro"/"outro"), relativ zum Repository; leer = keiner."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     try:
-        rel = json.load(open(os.path.join(root, "config.json"), encoding="utf-8")).get("intro", "")
+        rel = json.load(open(os.path.join(root, "config.json"), encoding="utf-8")).get(key, "")
     except FileNotFoundError:
         return ""
     return os.path.join(root, rel) if rel else ""
+
+
+def intro_path():
+    return asset_path("intro")
 
 
 def max_momentary(path):
@@ -120,14 +124,26 @@ def render(files, out, tmp, intro=""):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", "dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
                     "-ac", "1", "-ar", "44100", voice], check=True)
+    inputs, labels, fc = [], [], ""
+    k = 0
     if intro and os.path.exists(intro):
-        # Jingle leiser als die Stimme (am lautesten Moment gemessen), dann 0,5 s Pause, dann Moderation
-        gain = INTRO_PEAK - max_momentary(intro)
-        fc = (f"[0:a]aresample=44100,aformat=channel_layouts=mono,volume={gain:.1f}dB,apad=pad_dur=0.5[i];"
-              "[1:a]aformat=channel_layouts=mono[v];[i][v]concat=n=2:v=0:a=1[o]")
-        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", intro, "-i", voice, "-filter_complex", fc, "-map", "[o]"]
-    else:
-        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", voice]
+        # Jingle leiser als die Stimme (am lautesten Moment gemessen), dann 0,5 s Pause
+        inputs += ["-i", intro]
+        fc += (f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,"
+               f"volume={INTRO_PEAK - max_momentary(intro):.1f}dB,apad=pad_dur=0.5[a{k}];")
+        labels.append(f"[a{k}]"); k += 1
+    inputs += ["-i", voice]
+    fc += f"[{k}:a]aformat=channel_layouts=mono[a{k}];"
+    labels.append(f"[a{k}]"); k += 1
+    outro = asset_path("outro") if intro is not None else ""
+    if outro and os.path.exists(outro):
+        # 0,6 s Pause nach der Verabschiedung, dann Outro auf gleichem Pegel wie das Intro
+        fc += (f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,"
+               f"volume={INTRO_PEAK - max_momentary(outro):.1f}dB,adelay=600[a{k}];")
+        inputs += ["-i", outro]
+        labels.append(f"[a{k}]"); k += 1
+    fc += "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[o]"
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[o]"]
     subprocess.run(cmd + ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
 
 

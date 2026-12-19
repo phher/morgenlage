@@ -225,3 +225,30 @@ antrieb_kurz(4, "modern-3b-antrieb-kurz")
 antrieb_kurz(2, "modern-3c-antrieb-extrakurz")
 antrieb_kurz(4, "modern-3d-antrieb-einblenden", fade_in=True)
 antrieb_kurz(4, "modern-3e-antrieb-110bpm", fade_in=True, bpm=110)
+
+
+# Outro passend zu "Antrieb" (110 BPM): Akkorde zuerst, dann Groove mit sich schließendem Filter, ausblenden
+def antrieb_outro(name, bpm=110, beats=6):
+    beat = 60 / bpm
+    x = buf(beats * beat + 2.2)
+    place(x, stab([45, 52, 57, 60, 64], 0.9), 0, 0.7)
+    place(x, impact(), 0, 0.5)
+    place(x, echo(stab([43, 50, 55, 59, 62], 1.6), beat * 0.5), beat * 1.5, 0.65)
+    start = beat * 2
+    line = buf(beats * beat)
+    for i in range(beats * 2):
+        place(line, tail(saw(hz(bass[i % 8]), beat / 2 * 0.85, 0.003), 0.01), i * beat / 2)
+    grv = buf(beats * beat)
+    place(grv, lowpass(line, np.linspace(3000, 250, len(line)), 1.6), 0, 0.6)
+    for b in range(beats):
+        place(grv, kick(), b * beat, 0.85)
+        if b % 2 == 1:
+            place(grv, clap(), b * beat, 0.4)
+        for h in range(2):
+            place(grv, hat(), b * beat + beat / 4 + h * beat / 2, 0.22)
+    grv *= np.linspace(1, 0, len(grv)) ** 1.5  # langsam ausblenden
+    place(x, grv, start, 0.8)
+    finish(x, name)
+
+
+antrieb_outro("modern-outro-antrieb-110bpm")
