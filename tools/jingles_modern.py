@@ -195,3 +195,27 @@ place(x, stab([45, 52, 57, 60, 64], 0.9), 8 * BEAT, 0.7)
 place(x, impact(), 8 * BEAT, 0.6)
 place(x, echo(stab([43, 50, 55, 59, 62], 1.6), BEAT * 0.5), 8 * BEAT + BEAT * 1.5, 0.65)
 finish(x, "modern-3-antrieb")
+
+
+# C2) "Antrieb kurz": nur der Schlussteil, ein Takt Groove mit offenem Filter, dann die zwei Akkorde
+def antrieb_kurz(beats, name):
+    x = buf(beats * BEAT + 2.0)
+    line = buf(beats * BEAT)
+    for i in range(beats * 2):
+        place(line, tail(saw(hz(bass[i % 8]), BEAT / 2 * 0.85, 0.003), 0.01), i * BEAT / 2)
+    place(x, lowpass(line, np.linspace(1800, 3200, len(line)), 1.6), 0, 0.6)
+    for b in range(beats):
+        place(x, kick(), b * BEAT, 0.85)
+        if b % 2 == 1:
+            place(x, clap(), b * BEAT, 0.4)
+        for h in range(2):
+            place(x, hat(), b * BEAT + BEAT / 4 + h * BEAT / 2, 0.22)
+    place(x, riser(beats * BEAT, 900, 9000), 0, 0.3)
+    place(x, stab([45, 52, 57, 60, 64], 0.9), beats * BEAT, 0.7)
+    place(x, impact(), beats * BEAT, 0.6)
+    place(x, echo(stab([43, 50, 55, 59, 62], 1.6), BEAT * 0.5), beats * BEAT + BEAT * 1.5, 0.65)
+    finish(x, name)
+
+
+antrieb_kurz(4, "modern-3b-antrieb-kurz")
+antrieb_kurz(2, "modern-3c-antrieb-extrakurz")
