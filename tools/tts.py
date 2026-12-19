@@ -91,13 +91,32 @@ def prepare(audio, mime, tmp, n):
     return f
 
 
-def render(files, out, tmp):
-    """Zusammenfügen, Lautstärke über die ganze Folge angleichen, MP3 schreiben."""
+def intro_path():
+    """Jingle aus config.json ("intro"), relativ zum Repository; leer = kein Jingle."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        rel = json.load(open(os.path.join(root, "config.json"), encoding="utf-8")).get("intro", "")
+    except FileNotFoundError:
+        return ""
+    return os.path.join(root, rel) if rel else ""
+
+
+def render(files, out, tmp, intro=""):
+    """Zusammenfügen, Lautstärke über die ganze Folge angleichen, optional Jingle davor, MP3 schreiben."""
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    voice = os.path.join(tmp, "voice.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", "dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
-                    "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
+                    "-ac", "1", "-ar", "44100", voice], check=True)
+    if intro and os.path.exists(intro):
+        # Jingle etwas leiser als die Stimme, dann 0,5 s Pause, dann Moderation
+        fc = ("[0:a]aresample=44100,aformat=channel_layouts=mono,loudnorm=I=-19:TP=-3,apad=pad_dur=0.5[i];"
+              "[1:a]aformat=channel_layouts=mono[v];[i][v]concat=n=2:v=0:a=1[o]")
+        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", intro, "-i", voice, "-filter_complex", fc, "-map", "[o]"]
+    else:
+        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", voice]
+    subprocess.run(cmd + ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
 
 
 def seconds(audio):
@@ -115,7 +134,7 @@ def main():
     paras = clean(open(a.script, encoding="utf-8").read())
     with tempfile.TemporaryDirectory() as tmp:
         if a.from_audio:
-            render([prepare(open(a.from_audio, "rb").read(), "audio/wav", tmp, 0)], a.out, tmp)
+            render([prepare(open(a.from_audio, "rb").read(), "audio/wav", tmp, 0)], a.out, tmp, intro_path())
             print(a.out)
             return
         key = api_key()
@@ -130,7 +149,7 @@ def main():
         results += [synth(t, a.voice, a.model, key) for t in parts[len(results):]]
         files = [prepare(audio, mime, tmp, n) for n, (audio, mime) in enumerate(results)]
         print(f"{len(files)} Teil(e) vertont", file=sys.stderr)
-        render(files, a.out, tmp)
+        render(files, a.out, tmp, intro_path())
     print(a.out)
 
 
