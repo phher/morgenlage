@@ -1,5 +1,10 @@
 # Anleitung für den täglichen Lauf (Morgenlage)
 
+> **Ausnahme Sonntag, 20.12.2026:** Ein Lauf, der an diesem Tag vor 08:00 Uhr Europe/Berlin startet, tut
+> nichts und beendet sich sofort (Philipp wünscht die Folge an diesem Tag erst um 09:00 mit der
+> Hauptstimme). Der Sonderlauf um 08:20 Uhr erstellt die Folge normal. Ab Montag gilt wieder der
+> normale Ablauf.
+
 Ziel: Bis spätestens 05:00 Uhr Europe/Berlin liegt die neue Folge im Feed, damit sie um 05:34 auf Spotify ist.
 
 ## 1. Recherche (Nachrichten der letzten ~24 Stunden, Stand: jetzt)
