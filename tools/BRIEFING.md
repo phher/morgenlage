@@ -26,7 +26,13 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
   2. Wirtschaft: Deutschland und weltweite Einflüsse auf Deutschland, Märkte, Energie (~550 Wörter)
   3. Politik: Deutschland und EU (~450 Wörter)
   4. KI-Neuheiten mit Einordnung, was es für Deutschland/Unternehmen bedeutet (~350 Wörter)
-  5. Kurzer Rückblick in zwei Sätzen, Ausblick auf Termine des Tages, Verabschiedung (~60 Wörter)
+  5. Abschluss (~80 Wörter): die drei wichtigsten Punkte in einem Satz, Termine des Tages, dann eine kreative,
+     augenzwinkernde Schlusspointe mit Bezug auf Themen dieser Folge (charmant, nie albern oder abwertend,
+     keine Witze über Opfer, Unglücke oder Personen), dann „Kommen Sie gut in den Tag, ich bin morgen früh
+     wieder für Sie da.“ Beispiel (Folge mit EZB-Zinserhöhung, vertagtem EU-Haushalt, KI-Krediten):
+     „Die EZB hebt die Zinsen, Brüssel vertagt seinen Haushalt, und die KI-Branche leiht sich mal eben
+     siebzehn Milliarden Dollar. Falls bei Ihnen heute also etwas liegen bleibt: Sie befinden sich in bester
+     Gesellschaft. Nur bitte nicht gleich bis zum einundzwanzigsten Januar vertagen.“ Jeden Tag eine neue Pointe.
 - Überschriften mit `##` (werden nicht vorgelesen). Ganz unten nach einer Zeile `---` die Quellenliste
   (wird nicht vorgelesen).
 - Keine wörtlichen Zitate über 15 Wörter, alles in eigenen Worten.
