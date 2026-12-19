@@ -29,6 +29,8 @@ def clean(md):
             continue
         line = re.sub(r"^#+\s*", "", line)
         line = re.sub(r"[*_`]", "", line)
+        # Dezimalzahlen: "einer/eine Komma ..." -> "eins Komma ..." (so spricht man es)
+        line = re.sub(r"\b[Ee]ine[rnms]? Komma\b", "eins Komma", line)
         lines.append(line)
     paras = [p.strip() for p in "\n".join(lines).split("\n\n") if p.strip()]
     return [" ".join(p.split("\n")) for p in paras]
