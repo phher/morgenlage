@@ -101,6 +101,17 @@ def intro_path():
     return os.path.join(root, rel) if rel else ""
 
 
+def max_momentary(path):
+    """Lautester Moment (EBU R128, 400 ms) einer Datei in LUFS."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128=metadata=1,"
+                        "ametadata=print:key=lavfi.r128.M", "-f", "null", "-"], capture_output=True, text=True)
+    vals = [float(v) for v in re.findall(r"lavfi\.r128\.M=(-?[\d.]+)", r.stderr)]
+    return max(vals) if vals else -20.0
+
+
+INTRO_PEAK = -21.0  # lautester Moment des Jingles; Stimme liegt bei ca. -17,5, Intro also hörbar leiser
+
+
 def render(files, out, tmp, intro=""):
     """Zusammenfügen, Lautstärke über die ganze Folge angleichen, optional Jingle davor, MP3 schreiben."""
     lst = os.path.join(tmp, "list.txt")
@@ -110,8 +121,9 @@ def render(files, out, tmp, intro=""):
                     "-af", "dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
                     "-ac", "1", "-ar", "44100", voice], check=True)
     if intro and os.path.exists(intro):
-        # Jingle etwas leiser als die Stimme, dann 0,5 s Pause, dann Moderation
-        fc = ("[0:a]aresample=44100,aformat=channel_layouts=mono,loudnorm=I=-19:TP=-3,apad=pad_dur=0.5[i];"
+        # Jingle leiser als die Stimme (am lautesten Moment gemessen), dann 0,5 s Pause, dann Moderation
+        gain = INTRO_PEAK - max_momentary(intro)
+        fc = (f"[0:a]aresample=44100,aformat=channel_layouts=mono,volume={gain:.1f}dB,apad=pad_dur=0.5[i];"
               "[1:a]aformat=channel_layouts=mono[v];[i][v]concat=n=2:v=0:a=1[o]")
         cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", intro, "-i", voice, "-filter_complex", fc, "-map", "[o]"]
     else:
