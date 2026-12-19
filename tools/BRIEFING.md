@@ -30,9 +30,11 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
      augenzwinkernde Schlusspointe mit Bezug auf Themen dieser Folge (charmant, nie albern oder abwertend,
      keine Witze über Opfer, Unglücke oder Personen), dann „Kommen Sie gut in den Tag, ich bin morgen früh
      wieder für Sie da.“ Beispiel (Folge mit EZB-Zinserhöhung, vertagtem EU-Haushalt, KI-Krediten):
-     „Die EZB hebt die Zinsen, Brüssel vertagt seinen Haushalt, und die KI-Branche leiht sich mal eben
+     „Die EZB hebt die Zinsen, Brüssel vertagt seinen Haushalt, und die KI-Branche leiht sich
      siebzehn Milliarden Dollar. Falls bei Ihnen heute also etwas liegen bleibt: Sie befinden sich in bester
      Gesellschaft. Nur bitte nicht gleich bis zum einundzwanzigsten Januar vertagen.“ Jeden Tag eine neue Pointe.
+     Humor trocken und dezent formulieren: keine Ausrufezeichen, keine Umgangssprache wie „mal eben“,
+     „haha“ oder Emojis, denn die Stimme reagiert darauf sonst mit Lachen (Philipp möchte kein Lachen).
 - Überschriften mit `##` (werden nicht vorgelesen). Ganz unten nach einer Zeile `---` die Quellenliste
   (wird nicht vorgelesen).
 - Keine wörtlichen Zitate über 15 Wörter, alles in eigenen Worten.
@@ -43,8 +45,8 @@ python3 tools/tts.py scripts/DATUM.md /tmp/folge.mp3 --voice Aoede
 python3 tools/publish.py /tmp/folge.mp3 --date DATUM --title "Morgenlage vom TAG. MONAT: Thema 1, Thema 2, Thema 3" --summary "2 Sätze" --push
 ```
 Vorher `git add scripts/DATUM.md` (publish.py --push nimmt alles mit).
-Bei HTTP 429 von Gemini: tts.py wiederholt selbst; schlägt es endgültig fehl, mit `--model
-gemini-3.8-flash-lite-tts` erneut versuchen.
+Bei HTTP 429 von Gemini: tts.py wiederholt selbst und weicht bei erschöpftem Tageskontingent (10 Aufrufe pro
+Modell und Tag im Gratiskontingent) automatisch auf andere TTS-Modelle aus. Keine Testaufrufe machen.
 
 ## 4. Prüfen
 `gh api repos/phher/morgenlage/commits --jq '.[0].commit.message'` muss die neue Folge zeigen.

@@ -49,6 +49,25 @@ def chunks(paras, limit=12000):
     return out
 
 
+FALLBACK_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview",
+                   "gemini-2.5-flash-preview-tts"]
+
+
+class DailyQuota(Exception):
+    pass
+
+
+def synth_any(text, voice, model, key):
+    """Wie synth, weicht aber bei erschöpftem Tageskontingent auf das nächste Modell aus."""
+    models = [model] + [m for m in FALLBACK_MODELS if m != model]
+    for m in models:
+        try:
+            return synth(text, voice, m, key)
+        except DailyQuota:
+            print(f"Tageskontingent für {m} erschöpft, versuche nächstes Modell", file=sys.stderr)
+    raise SystemExit("Alle TTS-Modelle haben ihr Tageskontingent erreicht")
+
+
 def synth(text, voice, model, key, tries=5):
     body = {
         "contents": [{"parts": [{"text": text}]}],
@@ -66,8 +85,10 @@ def synth(text, voice, model, key, tries=5):
             part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
             return base64.b64decode(part["data"]), part.get("mimeType", "")
         except urllib.error.HTTPError as e:
-            msg = e.read().decode()[:300]
-            print(f"HTTP {e.code}: {msg}", file=sys.stderr)
+            msg = e.read().decode()
+            print(f"HTTP {e.code}: {msg[:300]}", file=sys.stderr)
+            if e.code == 429 and "PerDay" in msg:
+                raise DailyQuota(model)
             if e.code not in (429, 500, 503) or i == tries - 1:
                 raise
             time.sleep(20 * (i + 1))
@@ -167,14 +188,14 @@ def main():
             return
         key = api_key()
         parts = chunks(paras)
-        results = [synth(t, a.voice, a.model, key) for t in parts[:1]]
+        results = [synth_any(t, a.voice, a.model, key) for t in parts[:1]]
         # Eine Antwort für das ganze Skript ist das Ziel (gleichmäßiger Klang).
         # Ist sie deutlich zu kurz, wurde sie abgeschnitten: dann in zwei Hälften erzeugen.
         if len(parts) == 1 and seconds(results[0][0]) < len(parts[0]) / 17.3 * 0.85:
             print(f"Audio zu kurz ({seconds(results[0][0]):.0f}s), teile in zwei Aufrufe", file=sys.stderr)
             parts = chunks(paras, limit=len(parts[0]) // 2 + 500)
             results = []
-        results += [synth(t, a.voice, a.model, key) for t in parts[len(results):]]
+        results += [synth_any(t, a.voice, a.model, key) for t in parts[len(results):]]
         files = [prepare(audio, mime, tmp, n) for n, (audio, mime) in enumerate(results)]
         print(f"{len(files)} Teil(e) vertont", file=sys.stderr)
         render(files, a.out, tmp, intro_path())
