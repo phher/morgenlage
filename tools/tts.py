@@ -7,8 +7,7 @@ Schlüssel: Umgebungsvariable GEMINI_API_KEY (oder Datei aus GEMINI_API_KEY_FILE
 import argparse, base64, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-STYLE = ("Sprich den folgenden deutschen Text als freundliche, ruhige Moderatorin eines "
-         "morgendlichen Nachrichten-Podcasts: klar, warm, natürliches Tempo, nicht hektisch.\n\n")
+# Keine Regieanweisung im Text: das TTS-Modell würde sie mit vorlesen.
 
 
 def api_key():
@@ -49,7 +48,7 @@ def chunks(paras, limit=2200):
 
 def synth(text, voice, model, key, tries=5):
     body = {
-        "contents": [{"parts": [{"text": STYLE + text}]}],
+        "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -83,11 +82,21 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         for n, t in enumerate(parts):
-            pcm, mime = synth(t, a.voice, a.model, key)
-            rate = int(re.search(r"rate=(\d+)", mime).group(1)) if "rate=" in mime else 24000
+            audio, mime = synth(t, a.voice, a.model, key)
+            src = os.path.join(tmp, f"{n:02d}.src")
+            open(src, "wb").write(audio)
+            if audio[:4] == b"RIFF" or "wav" in mime:
+                inp = ["-i", src]  # WAV mit Header: ffmpeg liest ihn selbst
+            else:
+                rate = int(re.search(r"rate=(\d+)", mime).group(1)) if "rate=" in mime else 24000
+                inp = ["-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", src]
             f = os.path.join(tmp, f"{n:02d}.wav")
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(rate), "-ac", "1",
-                            "-i", "-", "-af", "apad=pad_dur=0.6", f], input=pcm, check=True)
+            # Stille an den Rändern kappen, weich ein-/ausblenden, dann saubere Pause anhängen
+            af = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+                  "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+                  "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,apad=pad_dur=0.7")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-af", af,
+                            "-ar", "24000", "-ac", "1", f], check=True)
             files.append(f)
             print(f"Teil {n + 1}/{len(parts)} fertig", file=sys.stderr)
         lst = os.path.join(tmp, "list.txt")

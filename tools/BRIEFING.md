@@ -15,14 +15,14 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
 
 ## 2. Skript (scripts/JJJJ-MM-TT.md)
 - Deutsch, Hörer wird gesiezt, freundlich-sachlicher Moderationston, kurze Sätze, fürs Hören geschrieben.
-- Länge: 1.300 bis 1.400 Wörter (ergibt ca. 10 Minuten).
+- Länge: 1.450 bis 1.550 Wörter (ergibt ca. 10 Minuten; Aoede spricht ca. 150 Wörter pro Minute).
 - Zahlen ausschreiben, wo es beim Vorlesen hilft („zwei Komma sieben fünf Prozent“), Abkürzungen beim
   ersten Mal auflösen.
 - Aufbau:
   1. Begrüßung mit Wochentag und Datum, Themenvorschau in einem Satz (~60 Wörter)
-  2. Wirtschaft: Deutschland und weltweite Einflüsse auf Deutschland, Märkte, Energie (~500 Wörter)
-  3. Politik: Deutschland und EU (~400 Wörter)
-  4. KI-Neuheiten mit Einordnung, was es für Deutschland/Unternehmen bedeutet (~300 Wörter)
+  2. Wirtschaft: Deutschland und weltweite Einflüsse auf Deutschland, Märkte, Energie (~550 Wörter)
+  3. Politik: Deutschland und EU (~450 Wörter)
+  4. KI-Neuheiten mit Einordnung, was es für Deutschland/Unternehmen bedeutet (~350 Wörter)
   5. Kurzer Rückblick in zwei Sätzen, Ausblick auf Termine des Tages, Verabschiedung (~60 Wörter)
 - Überschriften mit `##` (werden nicht vorgelesen). Ganz unten nach einer Zeile `---` die Quellenliste
   (wird nicht vorgelesen).
