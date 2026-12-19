@@ -34,7 +34,8 @@ def clean(md):
     return [" ".join(p.split("\n")) for p in paras]
 
 
-def chunks(paras, limit=2200):
+def chunks(paras, limit=12000):
+    # Möglichst ein einziger Aufruf: getrennt erzeugte Teile klingen unterschiedlich.
     out, cur = [], ""
     for p in paras:
         if cur and len(cur) + len(p) > limit:
@@ -70,40 +71,64 @@ def synth(text, voice, model, key, tries=5):
             time.sleep(20 * (i + 1))
 
 
+def prepare(audio, mime, tmp, n):
+    """Rohantwort in eine saubere WAV mit weichen Rändern und kurzer Pause umwandeln."""
+    src = os.path.join(tmp, f"{n:02d}.src")
+    open(src, "wb").write(audio)
+    if audio[:4] == b"RIFF" or "wav" in mime:
+        inp = ["-i", src]  # WAV mit Header: ffmpeg liest ihn selbst (nie als Rohdaten, sonst Rauschen)
+    else:
+        rate = int(re.search(r"rate=(\d+)", mime).group(1)) if "rate=" in mime else 24000
+        inp = ["-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", src]
+    f = os.path.join(tmp, f"{n:02d}.wav")
+    af = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+          "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+          "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,apad=pad_dur=0.7")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-af", af, "-ar", "24000", "-ac", "1", f],
+                   check=True)
+    return f
+
+
+def render(files, out, tmp):
+    """Zusammenfügen, Lautstärke über die ganze Folge angleichen, MP3 schreiben."""
+    lst = os.path.join(tmp, "list.txt")
+    open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-af", "dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
+                    "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
+
+
+def seconds(audio):
+    return (len(audio) - 44) / 48000 if audio[:4] == b"RIFF" else len(audio) / 48000
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
     ap.add_argument("out")
     ap.add_argument("--voice", default="Aoede")
     ap.add_argument("--model", default="gemini-3.8-flash-tts")
+    ap.add_argument("--from-audio", help="vorhandene Rohantwort (WAV) statt API-Aufruf verwenden")
     a = ap.parse_args()
-    key = api_key()
-    parts = chunks(clean(open(a.script, encoding="utf-8").read()))
+    paras = clean(open(a.script, encoding="utf-8").read())
     with tempfile.TemporaryDirectory() as tmp:
-        files = []
-        for n, t in enumerate(parts):
-            audio, mime = synth(t, a.voice, a.model, key)
-            src = os.path.join(tmp, f"{n:02d}.src")
-            open(src, "wb").write(audio)
-            if audio[:4] == b"RIFF" or "wav" in mime:
-                inp = ["-i", src]  # WAV mit Header: ffmpeg liest ihn selbst
-            else:
-                rate = int(re.search(r"rate=(\d+)", mime).group(1)) if "rate=" in mime else 24000
-                inp = ["-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", src]
-            f = os.path.join(tmp, f"{n:02d}.wav")
-            # Stille an den Rändern kappen, weich ein-/ausblenden, dann saubere Pause anhängen
-            af = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-                  "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-                  "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,apad=pad_dur=0.7")
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-af", af,
-                            "-ar", "24000", "-ac", "1", f], check=True)
-            files.append(f)
-            print(f"Teil {n + 1}/{len(parts)} fertig", file=sys.stderr)
-        lst = os.path.join(tmp, "list.txt")
-        open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "44100",
-                        "-c:a", "libmp3lame", "-b:a", "64k", a.out], check=True)
+        if a.from_audio:
+            render([prepare(open(a.from_audio, "rb").read(), "audio/wav", tmp, 0)], a.out, tmp)
+            print(a.out)
+            return
+        key = api_key()
+        parts = chunks(paras)
+        results = [synth(t, a.voice, a.model, key) for t in parts[:1]]
+        # Eine Antwort für das ganze Skript ist das Ziel (gleichmäßiger Klang).
+        # Ist sie deutlich zu kurz, wurde sie abgeschnitten: dann in zwei Hälften erzeugen.
+        if len(parts) == 1 and seconds(results[0][0]) < len(parts[0]) / 17.3 * 0.85:
+            print(f"Audio zu kurz ({seconds(results[0][0]):.0f}s), teile in zwei Aufrufe", file=sys.stderr)
+            parts = chunks(paras, limit=len(parts[0]) // 2 + 500)
+            results = []
+        results += [synth(t, a.voice, a.model, key) for t in parts[len(results):]]
+        files = [prepare(audio, mime, tmp, n) for n, (audio, mime) in enumerate(results)]
+        print(f"{len(files)} Teil(e) vertont", file=sys.stderr)
+        render(files, a.out, tmp)
     print(a.out)
 
 
