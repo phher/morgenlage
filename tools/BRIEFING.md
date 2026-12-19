@@ -15,7 +15,8 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
 
 ## 2. Skript (scripts/JJJJ-MM-TT.md)
 - Deutsch, Hörer wird gesiezt, freundlich-sachlicher Moderationston, kurze Sätze, fürs Hören geschrieben.
-- Länge: 1.450 bis 1.550 Wörter (ergibt ca. 10 Minuten; Aoede spricht ca. 150 Wörter pro Minute).
+- Länge: 1.450 bis 1.550 Wörter (ergibt ca. 10 Minuten; Aoede spricht ca. 150 Wörter pro Minute). Diese Länge gilt, auch wenn der Auftrag des Laufs eine ältere Zahl nennt.
+- Keine Regieanweisungen oder Sprechhinweise im Text: alles außer `##`-Überschriften und dem Quellenblock wird vorgelesen.
 - Zahlen ausschreiben, wo es beim Vorlesen hilft („zwei Komma sieben fünf Prozent“), Abkürzungen beim
   ersten Mal auflösen.
 - Aufbau:
