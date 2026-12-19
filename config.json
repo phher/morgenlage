@@ -5,5 +5,5 @@
  "description": "Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.",
  "base_url": "https://phher.github.io/morgenlage",
  "intro": "assets/modern-3e-antrieb-110bpm.wav",
- "outro": "assets/modern-outro2-antrieb-langsamer.wav"
+ "outro": "assets/modern-outro3-antrieb-kurz.wav"
 }
