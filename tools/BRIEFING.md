@@ -38,5 +38,6 @@ Bei HTTP 429 von Gemini: tts.py wiederholt selbst; schlägt es endgültig fehl, 
 gemini-3.8-flash-lite-tts` erneut versuchen.
 
 ## 4. Prüfen
-`curl -sI https://phher.github.io/morgenlage/feed.xml` und die neue MP3-URL müssen 200 liefern
-(GitHub Pages braucht ein bis zwei Minuten nach dem Push).
+`gh api repos/phher/morgenlage/commits --jq '.[0].commit.message'` muss die neue Folge zeigen.
+(phher.github.io ist aus der Cloud-Umgebung nicht erreichbar; GitHub Pages baut nach dem Push
+in ein bis zwei Minuten neu.)
