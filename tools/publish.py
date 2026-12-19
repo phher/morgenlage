@@ -36,7 +36,7 @@ def build_feed(cfg, eps):
       <description>{escape(e['summary'])}</description>
       <itunes:summary>{escape(e['summary'])}</itunes:summary>
       <enclosure url="{url}" length="{e['bytes']}" type="audio/mpeg"/>
-      <guid isPermaLink="false">morgenlage-{e['date']}</guid>
+      <guid isPermaLink="false">{e.get("guid", "morgenlage-" + e["date"])}</guid>
       <pubDate>{e['pubdate']}</pubDate>
       <itunes:duration>{e['duration']}</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>

@@ -14,14 +14,14 @@
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sat, 19 Dec 2026 21:17:19 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 21:20:13 GMT</lastBuildDate>
     <item>
       <title>Morgenlage vom 19. Dezember: EZB erhöht Zinsen, EU-Haushalt vertagt, KI-Milliarden</title>
       <description>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</description>
       <itunes:summary>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</itunes:summary>
-      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-19.mp3" length="3530545" type="audio/mpeg"/>
-      <guid isPermaLink="false">morgenlage-2026-12-19</guid>
-      <pubDate>Sat, 19 Dec 2026 21:17:19 GMT</pubDate>
+      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-19-v3.mp3" length="3530545" type="audio/mpeg"/>
+      <guid isPermaLink="false">morgenlage-2026-12-19-v3</guid>
+      <pubDate>Sat, 19 Dec 2026 21:20:12 GMT</pubDate>
       <itunes:duration>00:07:21</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
