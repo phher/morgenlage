@@ -252,3 +252,37 @@ def antrieb_outro(name, bpm=110, beats=6):
 
 
 antrieb_outro("modern-outro-antrieb-110bpm")
+
+
+# Outro v2: Groove läuft vom ersten Moment mit und wird nur langsamer (110 -> 62 BPM), kein Tempo-Sprung
+def antrieb_outro_ritardando(name, bpm0=110, bpm1=62, beats=7):
+    # Startzeit jedes Halbschlags bei stetig fallendem Tempo
+    times, t = [], 0.0
+    for i in range(beats * 2 + 1):
+        times.append(t)
+        frac = i / (beats * 2)
+        t += 60 / (bpm0 + (bpm1 - bpm0) * frac) / 2
+    total = times[-1]
+    x = buf(total + 2.4)
+    line = buf(total + 1.0)
+    for i in range(beats * 2):
+        dur = (times[i + 1] - times[i]) * 0.85
+        place(line, tail(saw(hz(bass[i % 8]), dur, 0.003), 0.01), times[i])
+    grv = buf(total + 1.0)
+    place(grv, lowpass(line, np.linspace(3000, 220, len(line)), 1.6), 0, 0.6)
+    for b in range(beats):
+        tb = times[2 * b]
+        place(grv, kick(), tb, 0.85)
+        if b % 2 == 1:
+            place(grv, clap(), tb, 0.4)
+        place(grv, hat(), tb + (times[2 * b + 1] - tb) / 2, 0.22)
+        place(grv, hat(), times[2 * b + 1] + (times[2 * b + 1] - tb) / 2, 0.22)
+    grv *= np.clip(np.linspace(1.15, 0, len(grv)), 0, 1) ** 1.5
+    place(x, grv, 0, 0.8)
+    place(x, stab([45, 52, 57, 60, 64], 0.9), 0, 0.7)
+    place(x, impact(), 0, 0.5)
+    place(x, echo(stab([43, 50, 55, 59, 62], 2.0), times[3]), times[3], 0.65)
+    finish(x, name)
+
+
+antrieb_outro_ritardando("modern-outro2-antrieb-langsamer")

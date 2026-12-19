@@ -137,9 +137,9 @@ def render(files, out, tmp, intro=""):
     labels.append(f"[a{k}]"); k += 1
     outro = asset_path("outro") if intro is not None else ""
     if outro and os.path.exists(outro):
-        # 0,6 s Pause nach der Verabschiedung, dann Outro auf gleichem Pegel wie das Intro
+        # Outro direkt nach der kurzen Pause am Ende der Stimme (ca. 0,7 s), gleicher Pegel wie das Intro
         fc += (f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,"
-               f"volume={INTRO_PEAK - max_momentary(outro):.1f}dB,adelay=600[a{k}];")
+               f"volume={INTRO_PEAK - max_momentary(outro):.1f}dB[a{k}];")
         inputs += ["-i", outro]
         labels.append(f"[a{k}]"); k += 1
     fc += "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[o]"
