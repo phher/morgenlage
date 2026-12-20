@@ -54,8 +54,8 @@ def build_feed(cfg, eps):
     <itunes:summary>{escape(cfg['description'])}</itunes:summary>
     <itunes:author>{escape(cfg['author'])}</itunes:author>
     {owner}
-    <itunes:image href="{base}/cover.jpg"/>
-    <image><url>{base}/cover.jpg</url><title>{escape(cfg['title'])}</title><link>{base}/</link></image>
+    <itunes:image href="{base}/{cfg.get('cover','cover.jpg')}"/>
+    <image><url>{base}/{cfg.get('cover','cover.jpg')}</url><title>{escape(cfg['title'])}</title><link>{base}/</link></image>
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -87,7 +87,7 @@ def main():
         # Veröffentlichung 05:00 Berlin; als feste Zeit in UTC (Winter +1, Sommer +2 egal für Feed-Reihenfolge)
         pub = dt.datetime.now(dt.timezone.utc)
         eps = [e for e in eps if e["date"] != date]
-        eps.append({"date": date, "file": fname, "title": a.title or f"Morgenlage vom {date}",
+        eps.append({"date": date, "file": fname, "title": a.title or f"{cfg['title']} vom {date}",
                     "summary": a.summary, "bytes": os.path.getsize(dest), "duration": duration(dest),
                     "pubdate": email.utils.format_datetime(pub, usegmt=True)})
 
@@ -106,7 +106,7 @@ def main():
         g = ["git", "-C", ROOT]
         subprocess.run(g + ["add", "-A"], check=True)
         msg = f"Folge {a.date or 'Feed-Update'}"
-        subprocess.run(g + ["-c", "user.name=Morgenlage Bot", "-c", "user.email=noreply@anthropic.com",
+        subprocess.run(g + ["-c", "user.name=Mittelstand am Morgen Bot", "-c", "user.email=noreply@anthropic.com",
                             "commit", "-qm", msg], check=True)
         subprocess.run(g + ["-c", "push.negotiate=true", "push", "-q", "origin", "main"], check=True)
         print("gepusht")

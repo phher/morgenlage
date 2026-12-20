@@ -1,9 +1,10 @@
 {
- "title": "Morgenlage",
- "author": "Morgenlage",
+ "title": "Mittelstand am Morgen",
+ "author": "Mittelstand am Morgen",
  "owner_email": "philipp.herkenrath@icloud.com",
- "description": "Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.",
+ "description": "Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten, gesprochen von Milena: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.",
  "base_url": "https://phher.github.io/morgenlage",
  "intro": "assets/modern-3e-antrieb-110bpm.wav",
- "outro": "assets/modern-outro3-antrieb-kurz.wav"
+ "outro": "assets/modern-outro3-antrieb-kurz.wav",
+ "cover": "cover-v2.jpg"
 }

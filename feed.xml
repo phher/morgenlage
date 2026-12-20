@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Morgenlage</title>
+    <title>Mittelstand am Morgen</title>
     <link>https://phher.github.io/morgenlage/</link>
     <atom:link href="https://phher.github.io/morgenlage/feed.xml" rel="self" type="application/rss+xml"/>
     <language>de-de</language>
-    <description>Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</description>
-    <itunes:summary>Das tägliche Morning Briefing in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</itunes:summary>
-    <itunes:author>Morgenlage</itunes:author>
-    <itunes:owner><itunes:name>Morgenlage</itunes:name><itunes:email>philipp.herkenrath@icloud.com</itunes:email></itunes:owner>
-    <itunes:image href="https://phher.github.io/morgenlage/cover.jpg"/>
-    <image><url>https://phher.github.io/morgenlage/cover.jpg</url><title>Morgenlage</title><link>https://phher.github.io/morgenlage/</link></image>
+    <description>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten, gesprochen von Milena: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</description>
+    <itunes:summary>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten, gesprochen von Milena: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</itunes:summary>
+    <itunes:author>Mittelstand am Morgen</itunes:author>
+    <itunes:owner><itunes:name>Mittelstand am Morgen</itunes:name><itunes:email>philipp.herkenrath@icloud.com</itunes:email></itunes:owner>
+    <itunes:image href="https://phher.github.io/morgenlage/cover-v2.jpg"/>
+    <image><url>https://phher.github.io/morgenlage/cover-v2.jpg</url><title>Mittelstand am Morgen</title><link>https://phher.github.io/morgenlage/</link></image>
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sun, 20 Dec 2026 08:07:18 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:55:53 GMT</lastBuildDate>
     <item>
       <title>Morgenlage vom 20. Dezember: Bundesbank-Prognose, VW-Tarifstreit, KI-Forschungssperre</title>
       <description>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</description>
