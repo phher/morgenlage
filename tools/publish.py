@@ -22,6 +22,24 @@ def duration(path):
     return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
 
 
+def sources(date):
+    p = os.path.join(ROOT, "scripts", f"{date}.md")
+    if not os.path.exists(p):
+        return ""
+    txt = open(p, encoding="utf-8").read()
+    if "\n---\n" not in txt:
+        return ""
+    src = txt.split("\n---\n", 1)[1].strip()
+    return src if src.lower().startswith("quellen") else "Quellen: " + src
+
+
+def description(cfg, e):
+    parts = [e["summary"].strip(), cfg.get("ai_notice", ""), sources(e["date"]), cfg.get("disclaimer", "")]
+    if cfg.get("impressum_url"):
+        parts.append("Impressum: " + cfg["impressum_url"])
+    return "\n\n".join(p for p in parts if p)
+
+
 def build_feed(cfg, eps):
     base = cfg["base_url"].rstrip("/")
     owner = ""
@@ -33,8 +51,8 @@ def build_feed(cfg, eps):
         url = f"{base}/episodes/{e['file']}"
         items.append(f"""    <item>
       <title>{escape(e['title'])}</title>
-      <description>{escape(e['summary'])}</description>
-      <itunes:summary>{escape(e['summary'])}</itunes:summary>
+      <description>{escape(description(cfg, e))}</description>
+      <itunes:summary>{escape(description(cfg, e))}</itunes:summary>
       <enclosure url="{url}" length="{e['bytes']}" type="audio/mpeg"/>
       <guid isPermaLink="false">{e.get("guid", "morgenlage-" + e["date"])}</guid>
       <pubDate>{e['pubdate']}</pubDate>

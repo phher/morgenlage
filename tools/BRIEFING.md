@@ -27,7 +27,9 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
   Abkürzungen beim ersten Mal auflösen.
 - Aufbau:
   1. Begrüßung: Milena stellt sich vor, z. B. „Guten Morgen, ich bin Milena, und das ist Mittelstand am Morgen,
-     heute am Montag, dem 21. Dezember.“ Dann Themenvorschau in einem Satz (~60 Wörter)
+     heute am Montag, dem 21. Dezember.“ Direkt danach immer wörtlich der KI-Hinweis (rechtlich nötig,
+     KI-Verordnung Art. 50): „Diese Folge wurde automatisch mit künstlicher Intelligenz recherchiert und gesprochen.“
+     Dann Themenvorschau in einem Satz (~60 Wörter)
   2. Wirtschaft: Deutschland und weltweite Einflüsse auf Deutschland, Märkte, Energie (~550 Wörter)
   3. Politik: Deutschland und EU (~450 Wörter)
   4. KI-Neuheiten mit Einordnung, was es für Deutschland/Unternehmen bedeutet (~350 Wörter)

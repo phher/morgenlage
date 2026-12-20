@@ -5,8 +5,8 @@
     <link>https://phher.github.io/morgenlage/</link>
     <atom:link href="https://phher.github.io/morgenlage/feed.xml" rel="self" type="application/rss+xml"/>
     <language>de-de</language>
-    <description>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten, gesprochen von Milena: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</description>
-    <itunes:summary>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten, gesprochen von Milena: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Automatisch recherchiert und KI-gesprochen.</itunes:summary>
+    <description>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Hinweis: Alle Inhalte werden automatisch mit künstlicher Intelligenz recherchiert, geschrieben und von einer KI-Stimme („Milena“) gesprochen und vor der Veröffentlichung nicht von einem Menschen geprüft. Alle Angaben ohne Gewähr, keine Anlage-, Rechts- oder Steuerberatung.</description>
+    <itunes:summary>Ihr tägliches Morning Briefing für den Mittelstand in rund zehn Minuten: Wirtschaft in Deutschland und weltweite Einflüsse, deutsche und EU-Politik sowie Neuigkeiten aus der KI-Welt. Hinweis: Alle Inhalte werden automatisch mit künstlicher Intelligenz recherchiert, geschrieben und von einer KI-Stimme („Milena“) gesprochen und vor der Veröffentlichung nicht von einem Menschen geprüft. Alle Angaben ohne Gewähr, keine Anlage-, Rechts- oder Steuerberatung.</itunes:summary>
     <itunes:author>Mittelstand am Morgen</itunes:author>
     <itunes:owner><itunes:name>Mittelstand am Morgen</itunes:name><itunes:email>philipp.herkenrath@icloud.com</itunes:email></itunes:owner>
     <itunes:image href="https://phher.github.io/morgenlage/cover-v2.jpg"/>
@@ -14,11 +14,23 @@
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sun, 20 Dec 2026 11:21:59 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:15:24 GMT</lastBuildDate>
     <item>
       <title>Mittelstand am Morgen vom 20. Dezember: Bundesbank-Prognose, VW-Tarifstreit, KI-Forschungssperre</title>
-      <description>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</description>
-      <itunes:summary>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</itunes:summary>
+      <description>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.
+
+Hinweis: Diese Folge wurde automatisch mit künstlicher Intelligenz recherchiert, geschrieben und gesprochen (KI-Stimme „Milena“). Sie wird vor der Veröffentlichung nicht von einem Menschen geprüft.
+
+Quellen: dpa-AFX via ARIVA (Bundesbank-Prognose 18.12.2026; Ölpreise 18.12.2026), finanzen.ch/dpa-AFX (Börse 18.12.2026), finanznachrichten.de (Tagesvorschau 19.–21.12.2026), autohaus.de/dpa (VW-Tarifstreit 16.12.2026), Stuttgarter Zeitung (Krankenkassen 14.12.2026; SPD 16.12.2026; Waffenruhen 11.12.2026), t-online/dpa (Stawitzki 20.12.2026), ZDFheute-Newsticker (19./20.12.2026), Morgenbulletin (20.12.2026), Anthropic (Expanding our safeguards on AI research, 18.12.2026), TechCrunch (19.12.2026), ai.info (US-Exportliste, Gemini Helium, GPT-Live-1.2, 19.12.2026).
+
+Alle Angaben ohne Gewähr. Keine Anlage-, Rechts- oder Steuerberatung.</description>
+      <itunes:summary>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.
+
+Hinweis: Diese Folge wurde automatisch mit künstlicher Intelligenz recherchiert, geschrieben und gesprochen (KI-Stimme „Milena“). Sie wird vor der Veröffentlichung nicht von einem Menschen geprüft.
+
+Quellen: dpa-AFX via ARIVA (Bundesbank-Prognose 18.12.2026; Ölpreise 18.12.2026), finanzen.ch/dpa-AFX (Börse 18.12.2026), finanznachrichten.de (Tagesvorschau 19.–21.12.2026), autohaus.de/dpa (VW-Tarifstreit 16.12.2026), Stuttgarter Zeitung (Krankenkassen 14.12.2026; SPD 16.12.2026; Waffenruhen 11.12.2026), t-online/dpa (Stawitzki 20.12.2026), ZDFheute-Newsticker (19./20.12.2026), Morgenbulletin (20.12.2026), Anthropic (Expanding our safeguards on AI research, 18.12.2026), TechCrunch (19.12.2026), ai.info (US-Exportliste, Gemini Helium, GPT-Live-1.2, 19.12.2026).
+
+Alle Angaben ohne Gewähr. Keine Anlage-, Rechts- oder Steuerberatung.</itunes:summary>
       <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-20-v3.mp3" length="5225996" type="audio/mpeg"/>
       <guid isPermaLink="false">morgenlage-2026-12-20-v3</guid>
       <pubDate>Sun, 20 Dec 2026 07:26:23 GMT</pubDate>
@@ -28,8 +40,20 @@
     </item>
     <item>
       <title>Morgenlage vom 19. Dezember: EZB erhöht Zinsen, EU-Haushalt vertagt, KI-Milliarden</title>
-      <description>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</description>
-      <itunes:summary>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</itunes:summary>
+      <description>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.
+
+Hinweis: Diese Folge wurde automatisch mit künstlicher Intelligenz recherchiert, geschrieben und gesprochen (KI-Stimme „Milena“). Sie wird vor der Veröffentlichung nicht von einem Menschen geprüft.
+
+Quellen: Bundesbank (EZB-Beschluss 17.12.2026), Börsen-Zeitung, Commerzbank (ifo 17.12.2026), Deutsche Börse/dpa-AFX, Horizont (TikTok), ARIVA/dpa-AFX (EU-Gipfel 17.12.2026), Handelsblatt, Tagesspiegel, Euronews, The Neuron (KI-Digest 18.12.2026).
+
+Alle Angaben ohne Gewähr. Keine Anlage-, Rechts- oder Steuerberatung.</description>
+      <itunes:summary>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.
+
+Hinweis: Diese Folge wurde automatisch mit künstlicher Intelligenz recherchiert, geschrieben und gesprochen (KI-Stimme „Milena“). Sie wird vor der Veröffentlichung nicht von einem Menschen geprüft.
+
+Quellen: Bundesbank (EZB-Beschluss 17.12.2026), Börsen-Zeitung, Commerzbank (ifo 17.12.2026), Deutsche Börse/dpa-AFX, Horizont (TikTok), ARIVA/dpa-AFX (EU-Gipfel 17.12.2026), Handelsblatt, Tagesspiegel, Euronews, The Neuron (KI-Digest 18.12.2026).
+
+Alle Angaben ohne Gewähr. Keine Anlage-, Rechts- oder Steuerberatung.</itunes:summary>
       <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-19-v3.mp3" length="3530545" type="audio/mpeg"/>
       <guid isPermaLink="false">morgenlage-2026-12-19-v3</guid>
       <pubDate>Sat, 19 Dec 2026 21:20:12 GMT</pubDate>
