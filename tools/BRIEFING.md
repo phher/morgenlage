@@ -16,7 +16,7 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
 
 ## 2. Skript (scripts/JJJJ-MM-TT.md)
 - Deutsch, Hörer wird gesiezt, freundlich-sachlicher Moderationston, kurze Sätze, fürs Hören geschrieben.
-- Länge: 1.450 bis 1.550 Wörter (ergibt ca. 10 Minuten; Aoede spricht ca. 150 Wörter pro Minute). Diese Länge gilt, auch wenn der Auftrag des Laufs eine ältere Zahl nennt.
+- Länge: 1.300 bis 1.400 Wörter (ergibt ca. 10 Minuten; mit dem langsameren Tempo ca. 135 Wörter pro Minute). Diese Länge gilt, auch wenn der Auftrag des Laufs eine ältere Zahl nennt.
 - Keine Regieanweisungen oder Sprechhinweise im Text: alles außer `##`-Überschriften und dem Quellenblock wird vorgelesen.
 - Zahlen: Dezimalzahlen immer in Ziffern mit Komma schreiben („2,75 Prozent“, „1,78 Billionen Euro“,
   „1,91 Milliarden Euro“). Niemals „einer Komma …“ oder „eine Komma …“ ausschreiben, das wird falsch
