@@ -42,6 +42,10 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
      „haha“ oder Emojis, denn die Stimme reagiert darauf sonst mit Lachen (Philipp möchte kein Lachen).
 - Überschriften mit `##` (werden nicht vorgelesen). Ganz unten nach einer Zeile `---` die Quellenliste
   (wird nicht vorgelesen).
+- Themenauswahl wie bisher beibehalten (Philipp findet sie genau richtig).
+- Mittelstandsbezug: Pro Folge bei EINEM passenden Thema kurz einordnen, was es für mittelständische
+  Unternehmen bedeutet (ein bis zwei Sätze, natürlich eingebettet). Nicht erzwingen: wenn kein Thema
+  passt, weglassen.
 - Keine wörtlichen Zitate über 15 Wörter, alles in eigenen Worten.
 
 ## 3. Vertonen und veröffentlichen
