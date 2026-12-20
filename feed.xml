@@ -14,7 +14,18 @@
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sat, 19 Dec 2026 21:20:13 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:26:23 GMT</lastBuildDate>
+    <item>
+      <title>Morgenlage vom 20. Dezember: Bundesbank-Prognose, VW-Tarifstreit, KI-Forschungssperre</title>
+      <description>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</description>
+      <itunes:summary>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</itunes:summary>
+      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-20.mp3" length="5290989" type="audio/mpeg"/>
+      <guid isPermaLink="false">morgenlage-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 07:26:23 GMT</pubDate>
+      <itunes:duration>00:11:01</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Morgenlage vom 19. Dezember: EZB erhöht Zinsen, EU-Haushalt vertagt, KI-Milliarden</title>
       <description>EZB hebt die Leitzinsen zum dritten Mal an, ifo-Klima stagniert, TikTok-Rekordstrafe, EU-Gipfel vertagt Haushaltsstreit, Neues von Anthropic, OpenAI, Mistral und Google.</description>
