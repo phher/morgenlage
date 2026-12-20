@@ -27,12 +27,17 @@ def clean(md):
         if not line or line.startswith("# "):
             lines.append("")
             continue
-        line = re.sub(r"^#+\s*", "", line)
+        if line.startswith("##"):
+            # Themenwechsel: Überschrift nicht vorlesen, sondern eine längere Pause setzen
+            lines += ["", "<long pause>", ""]
+            continue
         line = re.sub(r"[*_`]", "", line)
         # Dezimalzahlen: "einer/eine Komma ..." -> "eins Komma ..." (so spricht man es)
         line = re.sub(r"\b[Ee]ine[rnms]? Komma\b", "eins Komma", line)
         lines.append(line)
     paras = [p.strip() for p in "\n".join(lines).split("\n\n") if p.strip()]
+    while paras and paras[0] == "<long pause>":
+        paras.pop(0)
     return [" ".join(p.split("\n")) for p in paras]
 
 
@@ -134,6 +139,7 @@ def max_momentary(path):
     return max(vals) if vals else -20.0
 
 
+TEMPO = 0.93  # Sprechtempo (1.0 = Original); Philipp wünscht etwas langsamer
 INTRO_PEAK = -21.0  # lautester Moment des Jingles; Stimme liegt bei ca. -17,5, Intro also hörbar leiser
 
 
@@ -143,7 +149,7 @@ def render(files, out, tmp, intro=""):
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     voice = os.path.join(tmp, "voice.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-                    "-af", "dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
+                    "-af", f"atempo={TEMPO},dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
                     "-ac", "1", "-ar", "44100", voice], check=True)
     inputs, labels, fc = [], [], ""
     k = 0
