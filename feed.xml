@@ -14,15 +14,15 @@
     <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sun, 20 Dec 2026 07:26:23 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:07:18 GMT</lastBuildDate>
     <item>
       <title>Morgenlage vom 20. Dezember: Bundesbank-Prognose, VW-Tarifstreit, KI-Forschungssperre</title>
       <description>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</description>
       <itunes:summary>Die Bundesbank erwartet mehr Wachstum, aber auch 3,2 Prozent Inflation 2027; bei Volkswagen stehen die Zeichen auf Warnstreik. Außerdem: Kritik des Rüstungschefs an der Industrie, die SPD-Neuaufstellung und Anthropics umstrittene Grenzen für KI-Forschung.</itunes:summary>
-      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-20.mp3" length="5290989" type="audio/mpeg"/>
-      <guid isPermaLink="false">morgenlage-2026-12-20</guid>
+      <enclosure url="https://phher.github.io/morgenlage/episodes/morgenlage-2026-12-20-v2.mp3" length="5304990" type="audio/mpeg"/>
+      <guid isPermaLink="false">morgenlage-2026-12-20-v2</guid>
       <pubDate>Sun, 20 Dec 2026 07:26:23 GMT</pubDate>
-      <itunes:duration>00:11:01</itunes:duration>
+      <itunes:duration>00:11:03</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
     </item>
