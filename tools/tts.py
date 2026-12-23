@@ -41,17 +41,37 @@ def clean(md):
     return [" ".join(p.split("\n")) for p in paras]
 
 
-def chunks(paras, limit=12000):
-    # Möglichst ein einziger Aufruf: getrennt erzeugte Teile klingen unterschiedlich.
-    out, cur = [], ""
+MAX_PART = 5200  # Zeichen pro Aufruf (ca. 5 Min. Audio); längere Ausgaben bekommen gegen Ende Störgeräusche
+
+
+def chunks(paras, limit=MAX_PART):
+    """Teilt nur an Themenwechseln (<long pause>), damit ein Wechsel der Klangfarbe nie mitten im Thema liegt.
+    Ein Abschnitt, der allein länger als limit ist, bleibt ganz."""
+    sections, cur = [], []
     for p in paras:
-        if cur and len(cur) + len(p) > limit:
-            out.append(cur)
-            cur = ""
-        cur = (cur + "\n\n" + p).strip()
+        if p == "<long pause>" and cur:
+            sections.append(cur)
+            cur = []
+            continue
+        cur.append(p)
     if cur:
-        out.append(cur)
-    return out
+        sections.append(cur)
+    total = sum(len(p) for sec in sections for p in sec)
+    n = max(1, -(-total // limit))  # Anzahl Teile
+    target = total / n
+    out, buf, size = [], [], 0
+    for sec in sections:
+        l = sum(len(p) for p in sec)
+        if buf and (size + l > limit or (size >= target * 0.8 and len(out) < n - 1)):
+            out.append(buf)
+            buf, size = [], 0
+        if buf:
+            buf.append("<long pause>")
+        buf += sec
+        size += l
+    if buf:
+        out.append(buf)
+    return ["\n\n".join(b) for b in out]
 
 
 FALLBACK_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview",
@@ -99,6 +119,9 @@ def synth(text, voice, model, key, tries=5):
             time.sleep(20 * (i + 1))
 
 
+PART_GAP = 1.3  # Sekunden Stille zwischen getrennt erzeugten Teilen (wie <long pause>)
+
+
 def prepare(audio, mime, tmp, n):
     """Rohantwort in eine saubere WAV mit weichen Rändern und kurzer Pause umwandeln."""
     src = os.path.join(tmp, f"{n:02d}.src")
@@ -111,7 +134,8 @@ def prepare(audio, mime, tmp, n):
     f = os.path.join(tmp, f"{n:02d}.wav")
     af = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
           "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-          "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,apad=pad_dur=0.7")
+          "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,"
+          "loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.7")  # jeder Teil auf gleichen Pegel
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-af", af, "-ar", "24000", "-ac", "1", f],
                    check=True)
     return f
@@ -146,10 +170,16 @@ INTRO_PEAK = -21.0  # lautester Moment des Jingles; Stimme liegt bei ca. -17,5, 
 def render(files, out, tmp, intro=""):
     """Zusammenfügen, Lautstärke über die ganze Folge angleichen, optional Jingle davor, MP3 schreiben."""
     lst = os.path.join(tmp, "list.txt")
-    open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    gap = os.path.join(tmp, "gap.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                    "-t", str(PART_GAP), gap], check=True)
+    seq = []
+    for i, f in enumerate(files):
+        seq += ([gap] if i else []) + [f]
+    open(lst, "w").write("".join(f"file '{f}'\n" for f in seq))
     voice = os.path.join(tmp, "voice.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-                    "-af", f"atempo={TEMPO},dynaudnorm=f=400:g=41:m=6:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
+                    "-af", f"atempo={TEMPO},dynaudnorm=f=400:g=41:m=3:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=7",
                     "-ac", "1", "-ar", "44100", voice], check=True)
     inputs, labels, fc = [], [], ""
     k = 0

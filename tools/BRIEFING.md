@@ -1,7 +1,7 @@
 # Anleitung für den täglichen Lauf (Podcast „Mittelstand am Morgen“)
 
 Der Podcast heißt seit 20.12.2026 „Mittelstand am Morgen“ (früher „Morgenlage“; Repo und Feed-URL bleiben gleich).
-Die Sprecherin heißt Milena.
+Die Sprecherin heißt Milena, ohne Nachnamen. Nichts hinzuerfinden: keine Namen, Zahlen, Zitate oder Fakten, die nicht aus einer abgerufenen Quelle stammen.
 
 
 Ziel: Bis spätestens 05:00 Uhr Europe/Berlin liegt die neue Folge im Feed, damit sie um 05:34 auf Spotify ist.
@@ -36,7 +36,7 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
   5. Abschluss (~80 Wörter): die drei wichtigsten Punkte in einem Satz, Termine des Tages, dann eine kreative,
      augenzwinkernde Schlusspointe mit Bezug auf Themen dieser Folge (charmant, nie albern oder abwertend,
      keine Witze über Opfer, Unglücke oder Personen), dann „Kommen Sie gut in den Tag, ich bin morgen früh
-     wieder für Sie da. Ihre Milena von Mittelstand am Morgen.“ Beispiel (Folge mit EZB-Zinserhöhung, vertagtem EU-Haushalt, KI-Krediten):
+     wieder für Sie da.“ (genau so, ohne Namen am Ende: nach „Ihre Milena …“ erfindet die Stimme sonst einen Nachnamen) Beispiel (Folge mit EZB-Zinserhöhung, vertagtem EU-Haushalt, KI-Krediten):
      „Die EZB hebt die Zinsen, Brüssel vertagt seinen Haushalt, und die KI-Branche leiht sich
      siebzehn Milliarden Dollar. Falls bei Ihnen heute also etwas liegen bleibt: Sie befinden sich in bester
      Gesellschaft. Nur bitte nicht gleich bis zum einundzwanzigsten Januar vertagen.“ Jeden Tag eine neue Pointe.
