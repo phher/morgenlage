@@ -48,6 +48,13 @@ z. B. Zinsentscheide, Konjunkturdaten, Gipfel, Wahlen).
 - Mittelstandsbezug: Pro Folge bei EINEM passenden Thema kurz einordnen, was es für mittelständische
   Unternehmen bedeutet (ein bis zwei Sätze, natürlich eingebettet). Nicht erzwingen: wenn kein Thema
   passt, weglassen.
+- Neutral und umfassend berichten (Philipps Vorgabe, gilt für alle Themen): Bei Konflikten, Kriegen und Streitfragen
+  die relevanten Handlungen und Positionen aller Seiten nennen, nicht nur einer. Beispiel Russland-Ukraine: neben
+  russischen Angriffen auf die Ukraine auch ukrainische Angriffe auf Russland bzw. besetzte Gebiete melden, wenn es
+  sie im Berichtszeitraum gab, jeweils mit Ort und Folgen. Dafür gezielt auch danach suchen (z. B. „Ukraine Angriff
+  Russland Drohnen“ mit Datum). Angaben von Konfliktparteien zuschreiben („nach russischen Angaben“, „laut Kiew“),
+  belegte Tatsachen klar als solche benennen. In der Politik Regierung und Opposition, bei Gesetzen Befürworter und
+  Kritiker kurz zu Wort kommen lassen. Keine wertenden Adjektive, keine eigene Meinung.
 - Keine wörtlichen Zitate über 15 Wörter, alles in eigenen Worten.
 
 ## 3. Vertonen und veröffentlichen
